@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-5a2acb6f4ed5aeb23a104ba421924b87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="Bernd Doser &amp; Sebastian Trujillo-Gomez">
+  <title>From Visualization to Knowledge Discovery</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-646a30839a2bc0ea5d63520b64bbaa22.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+  <script>
+  window.PlotlyConfig = {MathJaxConfig: 'local'};
+  if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+  </script>
+  <script type="module">import "https://cdn.plot.ly/plotly-3.6.0.min"</script>
+
+</head>
+<body class="quarto-dark">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">From Visualization to Knowledge Discovery</h1>
+  <p class="subtitle">PASC 2026</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Bernd Doser &amp; Sebastian Trujillo-Gomez 
+</div>
+        <p class="quarto-title-affiliation">
+            Heidelberg Institute for Theoretical Studies (HITS)
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="motivation" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Motivation</h2>
+<ul>
+<li><p>The amount of astronomical data is <span class="green-text"><strong><em>growing exponentially</em></strong></span></p>
+<ul>
+<li>Exascale cosmological simulations produce <span class="green-text"><strong><em>petabytes of data</em></strong></span></li>
+<li>Surveys (e.g.&nbsp;Euclid, Rubin) generate <span class="green-text"><strong><em>terabytes of data daily</em></strong></span></li>
+</ul></li>
+<li><p>Machine learning methods are needed to explore this amount of data and to extract knowledge</p></li>
+<li><p><span class="green-text"><strong>Our goal:</strong></span> To develop modular open-source tools for self-supervised knowledge discovery and interactive visualization of large-scale cosmological data</p></li>
+</ul>
+<!-- ## Agenda {auto-animate="true"}
+
+- The Data Pipeline
+- How to Learn the Representation?
+- The (Hyper-)Spherical Latent Space
+- Interactive Visualization
+- The Shared Universe Engine
+
+![](images/illustris_latent_sphere_quarter.png){.absolute top=-120 right=-120 width="500" height="500"} -->
+</section>
+<section id="data-acquisition" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"><img data-src="images/logos/pest.png" style="vertical-align: middle;" height="60"> Data Acquisition</h2>
+<ul>
+<li><p><a href="https://github.com/HITS-AIN/PEST">PEST</a> preprocesses universal cosmological simulation data into multi-channel images, data cubes, and point clouds</p></li>
+<li><p>ETL (Extract <span class="math inline">\(\rightarrow\)</span> Transform <span class="math inline">\(\rightarrow\)</span> Load) pipeline driven by YAML <!-- - FAIR data management principles --></p></li>
+<li><p><a href="https://parquet.apache.org/">Apache Parquet</a> stores efficiently multi-modal data in a columnar data storage</p></li>
+<li><p>Upload to <a href="https://huggingface.co/">Hugging Face</a> or <a href="https://zenodo.org/">Zenodo</a> for easy sharing and integration with ML frameworks</p></li>
+</ul>
+</section>
+<section id="representation-learning" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"><img data-src="images/logos/spherinator.png" style="vertical-align: middle;" height="60"> Representation Learning</h2>
+<ul>
+<li>Representation learning using a <span class="green-text"><strong><em>variational autoencoder</em></strong></span></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/vae-sphere-with-images.svg" class="quarto-figure quarto-figure-center" style="width: 700px; margin-bottom: -40px;"></p>
+</figure>
+</div>
+<p><span style="font-size: 50%;"><span class="citation" data-cites="Polsterer2024">Polsterer et al. (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>; <span class="citation" data-cites="Doser2026">Doser et al. (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span></span></p>
+<ul>
+<li>Dimensionality reduction to a <span class="green-text"><strong><em>(hyper-)spherical latent space</em></strong></span></li>
+<li>Completely <span class="green-text"><strong><em>self-supervised</em></strong></span> - no labels required</li>
+<li>Export to <a href="https://onnx.ai/">ONNX</a> for <span class="green-text"><strong><em>interoperability</em></strong></span> with other frameworks</li>
+</ul>
+</section>
+<section id="why-a-hyper-spherical-latent-space" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Why a (Hyper-)Spherical Latent Space?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><span class="green-text"><strong><em>Unbiased representation learning</em></strong></span>: The (hyper-)sphere has no preferred directions <!-- , so it does not bias the model towards any particular features or patterns in the data. --></li>
+<li><span class="green-text"><strong><em>Better interpolation</em></strong></span>: The (hyper-)sphere allows for smooth interpolation between points in the latent space <!-- , which can lead to better reconstruction and generation of new data. --></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/power_spherical.png" class="quarto-figure quarto-figure-center" style="width: 80%; margin-bottom: -40px;"></p>
+</figure>
+</div>
+<p><span style="font-size: 50%;"><span class="citation" data-cites="DeCao2020">Cao and Aziz (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span></span></p>
+</div></div>
+<!-- ## How many dimensions? {auto-animate="true"}
+
+::: {style="font-size: 70%;"}
+**PCA analysis** of the bottleneck feature space: eigenvalue decay reveals the intrinsic dimensionality of the data.
+:::
+
+![](images/PCA_feature_analysis.png){width="700" fig-align="center"} -->
+</section>
+<section id="how-many-dimensions" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">How many dimensions?</h2>
+<div style="font-size: 70%;">
+<p>Optimal latent space dimensionality selected by reconstruction quality.</p>
+</div>
+<div id="c0940a29" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.6.0.min.js" integrity="sha256-QaOVwtVY0T02VaHrr6pnoHLCwayMJp4O5n4YyaE3rJk=" crossorigin="anonymous"></script>                <div id="5e140b11-218f-4729-8398-f42530498cc3" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("5e140b11-218f-4729-8398-f42530498cc3")) {                    Plotly.newPlot(                        "5e140b11-218f-4729-8398-f42530498cc3",                        [{"line":{"color":"#0088c2","width":3},"marker":{"size":10},"mode":"lines+markers","name":"Validation","x":{"dtype":"i2","bdata":"AgAEAAgAEAAgAEAAgAAAAQ=="},"y":{"dtype":"f8","bdata":"SDgteNFXkD8wJ2iTwyeNP9jV5Cmr6Yo\u002fdLM\u002fUG7bhz8jDtlAutiEP2\u002frE+V3P4M\u002fGxb+ZyhJgj8j988uOrSDPw=="},"type":"scatter"},{"line":{"color":"#cee6f5","width":3},"marker":{"size":10},"mode":"lines+markers","name":"Training","x":{"dtype":"i2","bdata":"AgAEAAgAEAAgAEAAgAAAAQ=="},"y":{"dtype":"f8","bdata":"AaCKG7eYjz8a+bziqUeKPy0296EcFoQ\u002fb1f5r71ggT97QhslVBV\u002fP8GAb+TLVX0\u002f6NhBJa5jfD9DRlGxezx+Pw=="},"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"font":{"color":"#cee6f5","size":16},"xaxis":{"title":{"text":"S\u003csup\u003en\u003c\u002fsup\u003e"},"gridcolor":"rgba(206,230,245,0.2)","linecolor":"rgba(206,230,245,0.4)"},"yaxis":{"title":{"text":"L1 loss"},"gridcolor":"rgba(206,230,245,0.2)","linecolor":"rgba(206,230,245,0.4)"},"legend":{"bgcolor":"rgba(0,0,0,0)"},"margin":{"l":60,"r":20,"t":20,"b":60},"hovermode":false,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","autosize":true},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('5e140b11-218f-4729-8398-f42530498cc3');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+</section>
+<section id="reconstruction-quality" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Reconstruction Quality</h2>
+<div style="font-size: 70%;">
+<p>Original IllustrisTNG SKIRT SDSS images<br>
+<img data-src="images/illustris_original.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+<p>ResNet-18 autoencoder, 512 features: Sufficient reconstruction<br>
+<img data-src="images/illustris_recon_ae_512.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+<p>ResNet-18 VAE-S<span class="math inline">\(^{128}\)</span>: Details are present, but blurry<br>
+<img data-src="images/illustris_recon_vae_S128.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+</div>
+</section>
+<section id="reconstruction-quality-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Reconstruction Quality</h2>
+<div style="font-size: 70%;">
+<p>Original IllustrisTNG SKIRT SDSS images<br>
+<img data-src="images/illustris_original.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+<p>ResNet-18 VAE-S<span class="math inline">\(^{128}\)</span>: Details are present, but blurry<br>
+<img data-src="images/illustris_recon_vae_S128.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+<p>ResNet-18 VAE-S<span class="math inline">\({^2}\)</span>: Details are lost, but the overall structure is preserved<br>
+<img data-src="images/illustris_recon_vae_S2.png" class="quarto-figure quarto-figure-center" width="1000"></p>
+</div>
+</section>
+<section id="umap-vs.-spherinator" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">UMAP vs.&nbsp;Spherinator</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/illustris_umap.png" class="quarto-figure quarto-figure-center" style="width: 80%;"></p>
+</figure>
+</div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li><span class="green-text"><strong><em>UMAP</em></strong></span> is a popular dimensionality reduction technique, but it typically distorts the global data structure by using a 2D projection</li>
+<li><span class="green-text"><strong><em>Spherinator</em></strong></span> preserves the global data structure by using a sphere, leading to more meaningful representations</li>
+</ul>
+</div></div>
+</section>
+<section id="hipster" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title"><img data-src="images/logos/hipster.png" style="vertical-align: middle;" height="60"> HiPSter</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Takes the <span class="green-text"><strong><em>spherical latent positions</em></strong></span> from Spherinator</li>
+<li>Generates a <span class="green-text"><strong><em>HiPS</em></strong></span> (<span class="green-text"><strong><em>Hi</em></strong></span>erarchical <span class="green-text"><strong><em>P</em></strong></span>rogressive <span class="green-text"><strong><em>S</em></strong></span>urvey) map</li>
+<li>Enables <span class="green-text"><strong><em>progressive zoom</em></strong></span> - more detail as you zoom in</li>
+<li>Works with any standard HiPS viewer (e.g.&nbsp;<a href="https://github.com/cds-astro/aladin-lite">Aladin-Lite</a>)</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div style="text-align: center;">
+<p><img data-src="images/P404_f2.png" style="width:50.0%"> <img data-src="images/HEALPix.png" style="margin-bottom: -20px;;width:80.0%"><br>
+<span style="font-size: 50%;"><span class="citation" data-cites="Fernique_2015">Fernique et al. (<a href="#/references" role="doc-biblioref" onclick="">2015</a>)</span></span></p>
+</div>
+</div></div>
+</section>
+<section id="end-to-end-ml-pipeline" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">End-to-End ML Pipeline</h2>
+
+<img data-src="images/ml_pipeline.png" class="quarto-figure quarto-figure-center r-stretch"><ul>
+<li><strong>PEST</strong> processes the huge data amount <span class="green-text"><strong><em>on-site</em></strong></span> and uploads a standardised <a href="https://parquet.apache.org/">Parquet</a> dataset</li>
+<li><strong>Spherinator</strong> learns a <span class="green-text"><strong><em>compact spherical representation</em></strong></span> and exports it via <a href="https://onnx.ai/">ONNX</a></li>
+</ul>
+</section>
+<section id="vae-s2-with-emojis" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">VAE-S<span class="math inline">\(^2\)</span> with Emojis</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="text-align: center;">
+<p><span class="green-text"><strong>Projected</strong></span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/emoji_latent_vae_S2_data_projection.png" class="quarto-figure quarto-figure-center" style="width: 70%;"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center;">
+<p><span class="green-text"><strong>Generated</strong></span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/emoji_latent_vae_S2_generation.png" class="quarto-figure quarto-figure-center" style="width: 70%;"></p>
+</figure>
+</div>
+</div></div>
+<div style="font-size: 70%; text-align: center; margin-top: -40px;">
+<p><a href="https://huggingface.co/datasets/valhalla/emoji-dataset">valhalla/emoji-dataset</a> (2,749 emojis)</p>
+</div>
+</section>
+<section id="vae-s2-with-emojis-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">VAE-S<span class="math inline">\(^2\)</span> with Emojis</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="text-align: center;">
+<p><span class="green-text"><strong>Projected</strong></span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/emoji_latent_vae_S2_data_projection.png" class="quarto-figure quarto-figure-center" style="width: 70%;"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center;">
+<p><span class="green-text"><strong>Projected (zoomed)</strong></span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/emoji_latent_vae_S2_data_projection_zoom.png" class="quarto-figure quarto-figure-center" style="width: 55%;"></p>
+</figure>
+</div>
+</div></div>
+<div style="font-size: 70%; text-align: center; margin-top: -40px;">
+<p><a href="https://huggingface.co/datasets/valhalla/emoji-dataset">valhalla/emoji-dataset</a> (2,749 emojis)</p>
+</div>
+</section>
+<section id="vae-s2-with-celebrities-fill-the-sky-with-stars" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">VAE-S<span class="math inline">\(^2\)</span> with Celebrities <span style="font-size: 70%;">“Fill the sky with stars”</span></h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="text-align: center;">
+<p><span class="green-text"><strong>Projected</strong></span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/celebrities_latent_vae_S2_data_projection.png" class="quarto-figure quarto-figure-center" style="width: 70%;"></p>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center;">
+<p><span class="green-text"><strong>Generated</strong></span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/celebrities_latent_vae_S2_generation.png" class="quarto-figure quarto-figure-center" style="width: 70%;"></p>
+</figure>
+</div>
+</div></div>
+<div style="font-size: 70%; text-align: center; margin-top: -40px;">
+<p><a href="https://huggingface.co/datasets/tonyassi/celebrity-1000">tonyassi/celebrity-1000</a> (18,184 images of 1000 celebrities)</p>
+</div>
+</section>
+<section id="gaia-explorer" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Gaia Explorer</h2>
+<div style="font-size: 80%;">
+<!-- [Gaia DR3 XP](http://cdn.gea.esac.esa.int/Gaia/gdr3/): -->
+<p>Largest most uniform all-sky spectrophotometric survey <span class="green-text"><strong><em>(over 220 million sources)</em></strong></span></p>
+</div>
+<!-- ![](images/gaia_explorer.png){fig-align="center"} -->
+<video autoplay="" loop="" muted="" playsinline="" width="90%" src="../videos/gaia_explorer.mp4">
+</video>
+<div style="font-size: 50%;">
+<p><span class="citation" data-cites="Doser2026">Doser et al. (<a href="#/references" role="doc-biblioref" onclick="">2026</a>)</span></p>
+</div>
+<!-- ## Gaia Explorer
+<video src="../videos/presentation_ready.mp4" controls width="100%" height="85%"></video> -->
+<!-- ## {background-video="../videos/presentation_ready.mp4"} -->
+<!-- ## Deployment Platform
+
+::: {style="font-size: 70%;"}
+[Flyte](https://flyte.org/) orchestrates the full **PEST → Spherinator → HiPSter** workflow — reproducible, scalable pipelines on HPC and cloud infrastructure.
+:::
+
+![](images/flyte-architecture.svg){fig-align="center" width="900"} -->
+</section>
+<section id="outlook-shared-universe-engine" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Outlook: Shared Universe Engine</h2>
+<div class="quarto-layout-panel" data-layout="[1,1]">
+<div class="quarto-layout-row">
+<div class="n1 quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/logos/dynaverse.png" class="quarto-figure quarto-figure-center" style="width: 40%; margin-bottom: -30px;"></p>
+</figure>
+</div>
+<div style="font-size: 80%;">
+<ul>
+<li><a href="https://dynaverse.astro.uni-koeln.de/">DynaVerse</a> is a <span class="green-text"><strong><em>German Cluster of Excellence</em></strong></span> that combines <span class="green-text"><strong><em>astrophysics, mathematics, and computer science</em></strong></span> to study cosmic processes of different timescales</li>
+<li>The SUE (Shared Universe Engine) is a <span class="green-text"><strong><em>unified platform</em></strong></span> connecting data, models, and simulations across scales and disciplines</li>
+</ul>
+</div>
+</div>
+<div class="n2 quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/SUE-color-final.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<!-- ## Summary {auto-animate="true"}
+
+- **PEST**: ETL pipeline for cosmological simulations and observations
+- **Spherinator**: Self-supervised VAE with (hyper-)spherical latent space for unbiased representation learning
+- **HiPSter**: Scalable interactive visualization via progressive HiPS maps on the sphere
+- **DynaVerse SUE**: Unified platform connecting data, models, and simulations across scales and disciplines -->
+</section>
+<section id="thank-you-for-your-attention" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Thank you for your attention!</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/FIFA-trophy.png" class="quarto-figure quarto-figure-center" style="width: 30%"></p>
+</figure>
+</div>
+</div><div class="column" style="text-align: center;">
+<p><img data-src="images/qrcode_space.h-its.org.png" class="quarto-figure quarto-figure-center" style="width: 60%"><br>
+<a href="https://space.h-its.org">space.h-its.org</a></p>
+</div></div>
+</section>
+<section id="acknowledgement-disclaimer" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Acknowledgement &amp; Disclaimer</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/Space-partners-new.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+<div style="font-size: 60%; margin-top: -40px;">
+<p>Funded by the European Union. This work has received funding from the European High Performance Computing Joint Undertaking (JU) and Belgium, Czech Republic, France, Germany, Greece, Italy, Norway, and Spain under grant agreement No 101093441.</p>
+<p>Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European High Performance Computing Joint Undertaking (JU) and Belgium, Czech Republic, France, Germany, Greece, Italy, Norway, and Spain. Neither the European Union nor the granting authority can be held responsible for them.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/SPACE_JULogos.png" class="quarto-figure quarto-figure-center" width="400"></p>
+</figure>
+</div>
+</section>
+<section id="associated-materials" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Associated Materials</h2>
+<!-- ![](images/qrcode_github_repo.svg){.absolute top=50 right=0 width=200} -->
+<ul>
+<li>Repositories:
+<ul>
+<li><a href="https://github.com/HITS-AIN/PEST">PEST</a>: Data acquisition and preprocessing</li>
+<li><a href="https://github.com/HITS-AIN/Spherinator">Spherinator</a>: Representation learning</li>
+<li><a href="https://github.com/HITS-AIN/HiPSter">HiPSter</a>: Generation of HiPS maps and catalogs</li>
+</ul></li>
+<li>User documentation: <a href="https://spherinator.readthedocs.io/en/latest/index.html">ReadTheDocs</a></li>
+<li>Tutorials: <a href="https://github.com/BerndDoser/SPACE_HPC_Visualization_Workshop">SPACE HPC Visualization Workshop</a></li>
+</ul>
+</section>
+<section id="references" class="slide level2 smaller scrollable" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">References</h2>
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-DeCao2020" class="csl-entry" role="listitem">
+Cao, Nicola De, and Wilker Aziz. 2020. <span>“The Power Spherical Distribution.”</span> <em>Proceedings of the 37th International Conference on Machine Learning, INNF+</em>, ahead of print, June. <a href="https://doi.org/10.48550/arXiv.2006.04437">https://doi.org/10.48550/arXiv.2006.04437</a>.
+</div>
+<div id="ref-Doser2026" class="csl-entry" role="listitem">
+Doser, Bernd, Kai L. Polsterer, and Sebastian Trujillo-Gomez. 2026. <span>“Representation Learning for Gaia XP DR3.”</span> <em>Astronomical Data Analysis Software and Systems XXXV</em>, ahead of print. <a href="https://doi.org/10.5281/zenodo.20689266">https://doi.org/10.5281/zenodo.20689266</a>.
+</div>
+<div id="ref-Fernique_2015" class="csl-entry" role="listitem">
+Fernique, P., M. G. Allen, T. Boch, et al. 2015. <span>“Hierarchical Progressive Surveys: Multi-Resolution HEALPix Data Structures for Astronomical Images, Catalogues, and 3-Dimensional Data Cubes.”</span> <em>Astronomy &amp;Amp; Astrophysics</em> 578 (June): A114. <a href="https://doi.org/10.1051/0004-6361/201526075">https://doi.org/10.1051/0004-6361/201526075</a>.
+</div>
+<div id="ref-Polsterer2024" class="csl-entry" role="listitem">
+Polsterer, Kai L., Bernd Doser, Andreas Fehlner, and Sebastian Trujillo-Gomez. 2024. <span>“Spherinator and HiPSter: Representation Learning for Unbiased Knowledge Discovery from Simulations.”</span> <em>Astronomical Data Analysis Software and Systems XXXIII</em>, ahead of print. <a href="https://doi.org/10.48550/arXiv.2406.03810">https://doi.org/10.48550/arXiv.2406.03810</a>.
+</div>
+</div>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="images/HITS-Logo-negativ.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>From Visualization to Knowledge Discovery (B. Doser &amp; S. Trujillo-Gomez)</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":false},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: true,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1300,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <style>
+      .hide {
+        display: none !important;
+      }
+    </style>
+
+
+    <script>
+      function remove() {
+        let footer = document.querySelector('div.footer');
+        let slideNo = document.querySelector('div.slide-number');
+        slideNo.classList.add('hide');
+        footer.classList.add('hide');
+      
+        Reveal.on('slidechanged', event => {  
+          if(Reveal.isFirstSlide()) {
+            slideNo.classList.add('hide');
+            footer.classList.add('hide');
+          } else {
+            slideNo.classList.remove('hide');
+            footer.classList.remove('hide');
+          }
+        });
+      }
+      
+      window.onload = remove();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script type="text/javascript">
+      Reveal.on('ready', event => {
+        if (event.indexh === 0 || event.indexh === 1) {
+          document.querySelector("div.has-logo > img.slide-logo").style.display = "none";
+        }
+      });
+      Reveal.addEventListener('slidechanged', (event) => {
+        if (event.indexh === 0) {
+          Reveal.configure({ slideNumber: null });
+          document.querySelector("div.has-logo > img.slide-logo").style.display = "none";
+        } else if (event.indexh === 1) {
+          Reveal.configure({ slideNumber: 'c' });
+          document.querySelector("div.has-logo > img.slide-logo").style.display = "none";
+        } else {
+          Reveal.configure({ slideNumber: 'c' });
+          document.querySelector("div.has-logo > img.slide-logo").style.display = null;
+        }
+      });
+    </script>
+    
+
+</body></html>
