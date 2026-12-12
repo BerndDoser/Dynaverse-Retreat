@@ -1,4 +1,4 @@
-title: Adding a SUE component with an agent skill
+title: Adding Spherinator and HiPSter to SUE using agentic AI
 subtitle: Dynaverse Retreat 2026
 author: Bernd Doser
 institute: Heidelberg Institute for Theoretical Studies (HITS)
@@ -9,7 +9,7 @@ execute:
 format:
   revealjs:
     logo: images/HITS-Logo-negativ.png
-    footer: "Adding a SUE component with an agent skill (B. Doser)"
+    footer: "Adding Spherinator and HiPSter to SUE using agentic AI (B. Doser)"
     slide-number: true
     # show-slide-number: print
     
