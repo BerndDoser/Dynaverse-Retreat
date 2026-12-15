@@ -56,7 +56,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-fbdee2cca768673b3f8a9f821a0ddc03.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-c931d0f5352cee2ea4a2827e627d9cf6.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -989,6 +989,35 @@ Polsterer, Kai L., Bernd Doser, Andreas Fehlner, and Sebastian Trujillo-Gomez. 2
       }
       
       window.onload = remove();
+    </script>
+    <!-- PDF export (index.html?print-pdf): the logo and the footer are fixed to the browser
+         window, so no page of the PDF shows them. Copy them onto each page, leaving them out
+         where they are hidden on screen: the logo on the first two slides, the footer on the
+         title slide. custom.scss places the copies. -->
+    <script>
+      Reveal.on('pdf-ready', () => {
+        const logo = document.querySelector('.reveal > .slide-logo');
+        const footer = document.querySelector('.reveal > .footer-default');
+        const copy = (element) => {
+          const clone = element.cloneNode(true);
+          clone.classList.remove('hide');
+          clone.style.display = '';
+          return clone;
+        };
+
+        // a slide with fragments takes several pages; count slides, not pages
+        let slideIndex = -1;
+        let previousSlide = null;
+        document.querySelectorAll('.reveal .slides .pdf-page').forEach((page) => {
+          const slide = page.querySelector(':scope > section');
+          if (slide !== previousSlide) {
+            slideIndex++;
+            previousSlide = slide;
+          }
+          if (logo && slideIndex > 1) page.appendChild(copy(logo));
+          if (footer && slideIndex > 0) page.appendChild(copy(footer));
+        });
+      });
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
