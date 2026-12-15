@@ -119,6 +119,18 @@ $mermaid-edge-color: #cee6f5 !default;
   height: 100%;
 }
 
+// PDF export (index.html?print-pdf): reveal.js centres a .center slide by the height it
+// measures before moving the slide onto its page, when 100% has nothing to resolve against.
+// The slide height (reveal.js default, 700px) puts it where it is on screen.
+html.reveal-print .reveal .slides section#title-slide {
+  height: 700px;
+}
+
+// the slide number is hidden on the title slide on screen (partials/clean_title_page.html)
+html.reveal-print .reveal .pdf-page:has(> #title-slide) .slide-number-pdf {
+  display: none;
+}
+
 .reveal #title-slide .title-slide-content {
   height: 100%;
   display: flex;
