@@ -126,6 +126,25 @@ html.reveal-print .reveal .slides section#title-slide {
   height: 700px;
 }
 
+// PDF export: partials/print_logo_footer.html copies the logo and footer onto each page,
+// where they sit as they do on screen; the window-fixed originals are hidden
+html.reveal-print .reveal > .slide-logo,
+html.reveal-print .reveal > .footer {
+  display: none !important;
+}
+
+html.reveal-print .reveal .pdf-page > .slide-logo {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  max-height: 62px !important; // 8% of the page height, as 8vh on screen
+}
+
+html.reveal-print .reveal .pdf-page > .footer {
+  position: absolute;
+  bottom: 18px;
+}
+
 // the slide number is hidden on the title slide on screen (partials/clean_title_page.html)
 html.reveal-print .reveal .pdf-page:has(> #title-slide) .slide-number-pdf {
   display: none;

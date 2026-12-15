@@ -34,7 +34,9 @@ format:
     resources:
       - videos/
 
-    include-after-body: partials/clean_title_page.html
+    include-after-body:
+      - partials/clean_title_page.html
+      - partials/print_logo_footer.html
     include-after: |
       <script type="text/javascript">
         Reveal.on('ready', event => {

@@ -1,0 +1,29 @@
+<!-- PDF export (index.html?print-pdf): the logo and the footer are fixed to the browser
+     window, so no page of the PDF shows them. Copy them onto each page, leaving them out
+     where they are hidden on screen: the logo on the first two slides, the footer on the
+     title slide. custom.scss places the copies. -->
+<script>
+  Reveal.on('pdf-ready', () => {
+    const logo = document.querySelector('.reveal > .slide-logo');
+    const footer = document.querySelector('.reveal > .footer-default');
+    const copy = (element) => {
+      const clone = element.cloneNode(true);
+      clone.classList.remove('hide');
+      clone.style.display = '';
+      return clone;
+    };
+
+    // a slide with fragments takes several pages; count slides, not pages
+    let slideIndex = -1;
+    let previousSlide = null;
+    document.querySelectorAll('.reveal .slides .pdf-page').forEach((page) => {
+      const slide = page.querySelector(':scope > section');
+      if (slide !== previousSlide) {
+        slideIndex++;
+        previousSlide = slide;
+      }
+      if (logo && slideIndex > 1) page.appendChild(copy(logo));
+      if (footer && slideIndex > 0) page.appendChild(copy(footer));
+    });
+  });
+</script>
