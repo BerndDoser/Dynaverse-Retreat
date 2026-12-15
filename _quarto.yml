@@ -29,6 +29,11 @@ format:
 
     auto-play-media: true
 
+    # Files referenced only from raw HTML (e.g. <video src=...>) are not
+    # detected by Quarto and must be listed here to be published.
+    resources:
+      - videos/
+
     include-after-body: partials/clean_title_page.html
     include-after: |
       <script type="text/javascript">
