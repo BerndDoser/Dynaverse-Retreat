@@ -1,0 +1,91 @@
+## ![](images/logos/hipster.png){height="60px" style="vertical-align: middle;"} Adding HiPSter to SUE {auto-animate="true"}
+
+- Same procedure as for Spherinator:
+
+::: {style="font-size: 150%;"}
+```text
+/add-component https://github.com/HITS-AIN/HiPSter
+```
+:::
+
+- Product types of Spherinator components were reused (`spherinator-onnx-model`, `parquet-array-dataset`).
+
+- Two new product types: (`hipster-config`, `hipster-hips`).
+
+- A combined workflow was created, with the trained model from Spherinator going straight into HiPSter.
+
+
+::: {.notes}
+*~45 s · leave at 10:25*
+
+For HiPSter, we did the same as for Spherinator: one command with the repository URL, and the
+skill went through the same steps.
+
+Remember Parquet and ONNX from the beginning? Here they help us. HiPSter reads what Spherinator
+writes: a Parquet dataset and an ONNX model. These product types were already there, so the agent
+used them again. It only added two new ones: the HiPSter config and the HiPS.
+
+Because the types match, the agent could also build one workflow for both. The model from
+Spherinator goes straight into HiPSter.
+:::
+
+
+## The resulting SUE workflow {auto-animate="true"}
+
+:::: {.columns}
+::: {.column width="58%"}
+```{mermaid}
+%%{init: {"themeVariables": {"fontSize": "20px"}, "flowchart": {"padding": 20, "rankSpacing": 30}}}%%
+flowchart TB
+  tcfg[/train_config/]
+  data[/data/]
+  hcfg[/hipster_config/]
+  train["<b>train</b><br>spherinator_train"]
+  export["<b>export</b><br>spherinator_export_onnx"]
+  hip["<b>hipster</b><br>hipster"]
+  onnx(["onnx_model"])
+  hips(["hips"])
+  tcfg -->|spherinator-config| train
+  data -->|parquet-array-dataset| train
+  train -->|spherinator-model| export
+  export -->|spherinator-onnx-model| hip
+  data -->|parquet-array-dataset| hip
+  hcfg -->|hipster-config| hip
+  export --> onnx
+  hip --> hips
+  classDef sue fill:#07B875,stroke:#07B875,color:#003063
+  class train,export,hip sue
+```
+:::
+
+::: {.column style="width: 42%; font-size: 70%;"}
+Resources file for HPC cluster:
+```text
+train:
+  partition: gpu-node
+  walltime: "24:00:00"
+  cores_min: 16
+export:
+  partition: cpu-node
+  walltime: "00:30:00"
+  cores_min: 4
+hipster:
+  partition: cpu-node
+  walltime: "10:00:00"
+  cores_min: 32
+```
+:::
+::::
+
+::: {.notes}
+*~45 s · leave at 11:10*
+
+So this is the workflow SUE has now, spherinator_hipster. You give it a Parquet dataset and two
+configs, and it trains, exports to ONNX and builds the HiPS. Each arrow is a product type: that is
+how the three components fit together.
+
+On the right is the resources file for the HPC cluster. Every contract brings its own defaults, but
+with sue run --slurm --resources you override them per step, for one run, without touching the
+contract or the workflow. Here the training gets a GPU node for 24 hours, the export half an hour
+on a CPU node, and HiPSter 32 cores for ten hours.
+:::

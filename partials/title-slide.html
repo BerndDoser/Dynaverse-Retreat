@@ -1,0 +1,28 @@
+$-- Quarto 1.11 default revealjs title slide (title-fancy), plus the DynaVerse and HITS logos in the top corners;
+$-- all authors on one line, and each affiliation once below them
+<section id="$idprefix$title-slide"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$ class="quarto-title-block">
+<div class="title-slide-content">
+  <h1 class="title">$title$</h1>
+$if(subtitle)$
+  <p class="subtitle">$subtitle$</p>
+$endif$
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+$for(by-author)$$by-author.name.literal$$sep$, $endfor$
+</div>
+$for(by-affiliation)$
+<p class="quarto-title-affiliation">$it.name$</p>
+$endfor$
+</div>
+</div>
+
+$if(date)$
+  <p class="date">$date$</p>
+$endif$
+</div>
+
+<img src="images/logos/dynaverse-negativ.png" alt="DynaVerse" class="title-logo-dynaverse">
+<img src="images/HITS-Logo-negativ.png" alt="HITS" class="title-logo-hits">
+</section>

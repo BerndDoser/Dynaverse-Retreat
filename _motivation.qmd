@@ -1,10 +1,24 @@
 ## Motivation {auto-animate="true"}
 
-- The amount of astronomical data is [***growing exponentially***]{.green-text}
-  - Exascale cosmological simulations produce [***petabytes of data***]{.green-text}
-  - Surveys (e.g. Euclid, Rubin) generate [***terabytes of data daily***]{.green-text}
+- [***A brief overview***]{.green-text} of our Spherinator workflow for representation learning of simulations and surveys
 
-- Machine learning methods are needed to explore this amount of data and to extract knowledge
+- [***Create an agent skill***]{.green-text} that adds new components to SUE
 
-- [**Our goal:**]{.green-text} To develop modular open-source tools for self-supervised knowledge
-  discovery and interactive visualization of large-scale cosmological data
+- [***Add Spherinator and HiPSter***]{.green-text} to SUE with that skill
+
+::: {.notes}
+*~40 s · leave at 0:55*
+
+After the fantastic presentation of the SUE, I would like to briefly introduce how we
+added our Spherinator workflow to SUE with the help of an agent skill.
+
+Let me start with a brief overview of our workflow at HITS: Spherinator turns
+simulations and surveys into a latent space that you can browse like the sky.
+
+Our goal is to integrate the Spherinator workflow into SUE, so that others can run
+it on their own data.
+
+For that we created an agent skill for adding new components to SUE.
+
+And we used that skill to add our workflow to SUE without writing any code by ourself.
+:::

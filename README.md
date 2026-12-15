@@ -1,4 +1,4 @@
-# Dynaverse Retreat 2026
+# DynaVerse Retreat 2026
 
 ```
 uv run quarto preview index.qmd

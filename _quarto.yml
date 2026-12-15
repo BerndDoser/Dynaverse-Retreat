@@ -1,6 +1,9 @@
-title: Adding Spherinator and HiPSter to SUE using agentic AI
-subtitle: Dynaverse Retreat 2026
-author: Bernd Doser
+title: Bringing Spherinator into SUE with an AI agent
+subtitle: DynaVerse Retreat 2026
+author:
+  - Bernd Doser
+  - Sebastian Trujillo-Gomez
+  - Kai L. Polsterer
 institute: Heidelberg Institute for Theoretical Studies (HITS)
 
 execute:
@@ -9,15 +12,16 @@ execute:
 format:
   revealjs:
     logo: images/HITS-Logo-negativ.png
-    footer: "Adding Spherinator and HiPSter to SUE using agentic AI (B. Doser)"
+    footer: "Bringing Spherinator into SUE with an AI agent (B. Doser)"
     slide-number: true
     # show-slide-number: print
     
     highlight-style: a11y
+    code-line-numbers: false
     bibliography: references.bib
     width: 1300
-    # template-partials:
-    #   - title-slide.html
+    template-partials:
+      - partials/title-slide.html
     menu: false
 
     theme: [default, custom.scss]
@@ -25,7 +29,7 @@ format:
 
     auto-play-media: true
 
-    include-after-body: clean_title_page.html
+    include-after-body: partials/clean_title_page.html
     include-after: |
       <script type="text/javascript">
         Reveal.on('ready', event => {

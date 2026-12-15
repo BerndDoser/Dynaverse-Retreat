@@ -1,0 +1,38 @@
+## ![](images/logos/sue.svg){height="72px" style="vertical-align: middle;"} SUE: codes as components {auto-animate="true"}
+
+:::: {.columns}
+::: {.column style="width: 62%; font-size: 85%;"}
+- SUE runs scientific codes as [***components***]{.green-text}, chained into [***workflows***]{.green-text}, on a laptop or on HPC clusters 
+- A component is a folder with two files:
+  - `tool.cwl`: how to call the code ([CWL](https://www.commonwl.org/))
+  - `contract.yaml`: version, resources, and the [***product types***]{.green-text} of its inputs and outputs
+- Product types let SUE [***find chains***]{.green-text} of components and [***catalogue results***]{.green-text} with their provenance
+:::
+
+::: {.column width="38%"}
+![](images/SUE-color-final.png){fig-align="center" width="90%"}
+:::
+::::
+
+::: {.notes}
+*~1 min · leave at 5:15*
+
+This is where SUE comes into play. Let us recap how SUE works.
+
+Every code becomes a component, and components are chained into workflows that run on a laptop on an HPC cluster.
+
+A component is just a folder with two files.
+
+`tool.cwl` says how to call the code, in the Common Workflow Language.
+
+`contract.yaml` gives the version, the resources such as partition, GPUs and walltime, and a **product type** for each input and output.
+
+Those types let SUE find chains of components and register results in a catalogue, with their
+provenance.
+
+So adding a code means getting both files right, registering product types, validating and testing.
+All of that is documented, but spread over a guide, the contract models, the product registry and
+the existing components.
+
+That is exactly what we packed into a skill for the agent.
+:::

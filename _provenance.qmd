@@ -1,0 +1,36 @@
+## Provenance and the AI-BOM {.smaller auto-animate="true"}
+
+[**Provenance:**]{.green-text} where a result comes from: data, code, settings, who and when\
+[**AI-BOM:**]{.green-text} AI bill of materials, a machine-readable inventory of a model ([SPDX](https://spdx.dev/use/specifications/))
+
+[***Spherinator writes one with every ONNX export:***]{.green-text} [aibom.spdx.json](https://huggingface.co/HITS-AIN/IllustrisTNG_SKIRT_SDSS/blob/main/vae/resnet18/S256/aibom.spdx.json)
+
+| It records | Example: IllustrisTNG model on Hugging Face |
+|----------------------|------------------------------------------------------------------------------|
+| Files | `encoder.onnx`, `decoder.onnx`, `reconstruction.onnx`, each with its SHA-256 |
+| Model | `VariationalAutoencoder`, Hyperparameters |
+| Inputs, outputs | images, embedding, and concentration |
+| `trainedOn` | the dataset [`HITS-AIN/Illustris_TNG_SKIRT_SDSS`](https://huggingface.co/datasets/HITS-AIN/Illustris_TNG_SKIRT_SDSS) |
+| Made by | HITS, `spherinator 0.6.0` |
+
+- Each ONNX file [***points to its AI-BOM***]{.green-text} (metadata `aibom.uri`)
+- Hugging Face's SHA-256 of each file [***matches the AI-BOM***]{.green-text}: anyone can check a download
+
+::: {.notes}
+*~40 s · leave at 4:15*
+
+Another important aspect of our models is provenance: where a result comes from, which data, code
+and settings, who made it and when, so others can trust it, reproduce it and give credit.
+
+Software has bills of materials; an AI-BOM is the same for a model, a machine-readable inventory in
+a standard format.
+
+Spherinator writes an SPDX AI-BOM with every ONNX export. For our IllustrisTNG model on Hugging
+Face, it records the three files with their hashes, the model and its hyperparameters, inputs and
+outputs, the training dataset, and who made it with which version.
+
+Each ONNX file links back to it, and Hugging Face's own hashes match, so anyone can check a
+download.
+
+Now to the question: how do others run the whole workflow?
+:::
